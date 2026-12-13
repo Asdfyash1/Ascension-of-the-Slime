@@ -186,7 +186,7 @@ export class Game {
       this.shot = shots[i];
       this.shotT = 0;
       this.ui.subtitle(INTRO[i]);
-      await speak(INTRO[i], 1, 0.9);
+      await speak(INTRO[i], `intro_${i + 1}`);
     }
     this.endIntro();
   }

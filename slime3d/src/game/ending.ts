@@ -169,12 +169,12 @@ export class Ending {
     await this.wait(2200);
     if (!this.live) return;
     q('.poem h2, .poem .by').forEach((e) => e.classList.add('on'));
-    await speak(TITLE, 1, 0.85);
+    await speak(TITLE, 'poem_title');
     const ps = q('.poem p.pl');
     for (let i = 0; i < lines.length; i++) {
       if (!this.live) return;
       ps[i].classList.add('on');
-      await speak(lines[i], 1, 0.88);
+      await speak(lines[i], lines[i] === poem('Pip')[i] ? `poem_${i + 1}` : undefined); // poem_3 was recorded with Pip
     }
     await this.wait(1800);
     this.skip();
