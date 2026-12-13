@@ -26,6 +26,7 @@ const CONTROLS = `
     <div><kbd>Space</kbd> ×2</div><div>Fly (Demon Lord forms), Space / Ctrl up and down</div>
     <div><kbd>Shift</kbd></div><div>Sprint</div>
     <div><kbd>R</kbd></div><div>Big Gulp (after the Awakening)</div>
+    <div><kbd>Wheel</kbd></div><div>Zoom in / out</div>
     <div><kbd>V</kbd></div><div>Third person / first person</div>
     <div><kbd>Esc</kbd></div><div>Pause menu</div>
   </div>

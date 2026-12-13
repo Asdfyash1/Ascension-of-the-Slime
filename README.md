@@ -42,6 +42,7 @@ Open the address it prints in Chrome or Edge, and click the game to capture the 
 |---|---|
 | WASD | Move (Shift to sprint) |
 | Mouse / arrow keys | Look |
+| Mouse wheel | Zoom in / out |
 | Left click / J | Attack: body bump, a selected power, or a punch combo |
 | Right click / E / K | Gulp a weakened monster or an item |
 | Q / L | Name a creature |

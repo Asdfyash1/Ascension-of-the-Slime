@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { halo } from '../render/glow';
 import type { Renderer } from '../render/renderer';
 import type { Ui } from '../ui/ui';
 import type { RunState } from '../systems/state';
@@ -112,10 +113,14 @@ export class Ending {
     if (i === 0) { const h = herb(); h.scale.setScalar(size / 18); return h; }
     if (i === 1) {
       const g = new THREE.Group();
-      const orb = new THREE.Mesh(GEO.ico, glow(SKILL_COLOR[s.firstSkill] ?? 0x4fc3f7, 2.2));
-      orb.position.y = size * 0.7;
-      orb.scale.setScalar(size * 0.45);
-      g.add(orb);
+      const color = SKILL_COLOR[s.firstSkill] ?? 0x4fc3f7;
+      const core = new THREE.Mesh(GEO.sphere, glow(0xffffff, 1.3));
+      core.position.y = size * 0.7;
+      core.scale.setScalar(size * 0.16);
+      const inner = halo(color, size * 1.1, 2);
+      const outer = halo(color, size * 2.3, 0.8);
+      inner.position.y = outer.position.y = size * 0.7;
+      g.add(core, inner, outer);
       return g;
     }
     if (i === 2) { const gb = goblin(true); gb.scale.setScalar(size / 18); return gb; }
