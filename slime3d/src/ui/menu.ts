@@ -72,7 +72,7 @@ export class Menu {
     this.mode = 'main';
     this.show(true);
     this.el.classList.remove('dim');
-    this.render(`<h1>SLIME <span>to</span> DEMON LORD</h1><p class="tagline">Every legend starts as something small.</p>`, [
+    this.render(`<h1>SLIME ASCENSION</h1><p class="tagline">Every legend starts as something small.</p>`, [
       ['Play', () => { this.show(false); this.h.play(1); }],
       ['Chapters', () => this.chapters()],
       ['Controls', () => this.controls()],
