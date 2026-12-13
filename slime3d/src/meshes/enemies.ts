@@ -1,10 +1,10 @@
 import * as THREE from 'three';
+import { flameWolf } from './beasts';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { toon, glow, GEO, mesh, outline } from '../render/materials';
 import { ENEMY_RADII, type Species } from '../data/enemies';
 import { Model, hasModel, roomyBounds, type ModelKey, type Look } from '../render/models';
 import { wearOn, jellyArm } from './hero';
-import { caveFrog, flameWolf } from './beasts';
 
 /** A procedural character: root = position, pivot = facing yaw (+z forward). */
 export interface Rig {
@@ -279,7 +279,6 @@ function ualRig(spec: UalSpec): Rig {
 }
 
 export function buildEnemy(sp: Species): Rig {
-  if (sp === 'lizard') return caveFrog(ENEMY_RADII[sp]);
   if (sp === 'flameWolf' || sp === 'packLeader') return flameWolf(ENEMY_RADII[sp], sp === 'packLeader');
   const ual = UAL_OF[sp];
   if (ual && hasModel(ual.body) && hasModel('heroAnims')) return ualRig(ual);
@@ -290,5 +289,6 @@ export function buildEnemy(sp: Species): Rig {
     case 'stormEagle': return eagle(r);
     case 'soldier': return human(r, false);
     case 'captain': return human(r, true);
+    default: return modelRig(sp); // models are preloaded behind the menu
   }
 }
