@@ -53,6 +53,7 @@ export class Menu {
   }
 
   private render(html: string, buttons: Array<[string, () => void]>): void {
+    this.el.classList.toggle('main-reel', this.mode === 'main');
     this.el.innerHTML = html;
     const box = document.createElement('div');
     box.style.cssText = 'display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:10px';
