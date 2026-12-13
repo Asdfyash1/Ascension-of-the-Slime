@@ -1,0 +1,6 @@
+// Cloudflare Workers static site: serves the Vite build in dist/. Deploy: npm run build && npx wrangler deploy
+{
+  "name": "slime-ascension",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
